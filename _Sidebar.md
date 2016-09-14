@@ -1,4 +1,3 @@
-[TOC]
 ### Table of Contents  
 
  Chapter | node
