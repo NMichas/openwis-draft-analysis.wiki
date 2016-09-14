@@ -4,7 +4,7 @@
 Core-GeoNetwork – OpenWIS v4 User interface differences European Dynamics team
 ========================================================================
 
-[toc]
+[TOC]
 
 
 [Core-GeoNetwork – OpenWIS v4 User interface differences European Dynamics team](#core-geonetwork--openwis-v4-user-interface-differences-european-dynamics-team)
