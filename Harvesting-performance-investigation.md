@@ -4,7 +4,16 @@ While testing the harvesting performance of GeoNetwork v4 (3.1.0-SNAPSHOT 991048
 ## Notes   
 1. To reduce preparation time we have used the "all embedded" version of GeoNetwork (e.g. `mvn jetty:run`). This is, obviously, the worst possible setup in terms of performance, however we were not so much interested in absolute times but rather in how such times get affected by the total number of records.
 2. All tests were performed on modern hardware: macOS 10.11.6 (El Capitan), 2.5GHz i7 CPU, 1600MHz DDR3 RAM, SSD. Jetty was started as `MAVEN_OPTS="-Xmx4g -Dh2.maxCompactTime=300000" mvn -o jetty:run`.
+3. During our tests we were only interested for OAI-MPH harvesting.
 
 # Code walkthrough
-The following figure presents an overview of the calls sequence in the source code during harvesting:
+The following figure presents an overview of source code calls sequence during harvesting:
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/seq-diagram.png]]
+
+* At the heart of the harvesting process there is [Quartz scheduler](http://www.quartz-scheduler.org/). All harvesting tasks, either manually triggered or automatically triggered via cron-like expressions, are executed as Quartz jobs.
+* To manually trigger harvesting the user clicks on the *Harvest* button on a previously configured harvester.
+* `HarvestSettingsController` AngularJS controller handles the button-click and issues an HTTP/Rest call with the details of the harvester that was requested to be triggered.
+* The HTTP call is triggering the `org.fao.geonet.services.harvesting.Run` service which prepares a harvesting job via a call to `org.fao.geonet.services.harvesting.Util.Job`. The job contains information regarding the ID of the harvesting task to be executed and sent to `org.fao.geonet.services.harvesting.Util`.
+* `org.fao.geonet.services.harvesting.Util` gets the newly submitted job and proceeds to execute it.
+* Execution of the job triggers the `org.fao.geonet.kernel.harvest.HarvestManagerImpl.run()` method which in turn triggers a pre-registered job in Quartz for the specific harvester type. A job listener 
 
