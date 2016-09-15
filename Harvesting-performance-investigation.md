@@ -25,3 +25,9 @@ The following figure presents an overview of source code calls sequence during h
   * GeoServer's spatial indexing is updated via `org.fao.geonet.kernel.search.spatial.SpatialIndexWriter`. Spatial indexing update takes place by first removing any existing information for that particular identifier and the re-indexing the identifier with the newly provided information.
   * Lucene index is updated.
 
+# Benchmarks
+To benchmark harvesting performance a variety of OAIPMH datasources were selected from GISCs all around the world. The goal was to be able to collect a significant amount of data (>100000 records) while measuring the time it takes to collect them. The following figure presents our findings in the order these were collected:
+
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm1.png]]
+
+As it can be seen clearly, harvesting speed started to deteriorate rather quickly from 4-5 records per second to less than 1 record per second. For large dataset (e.g. Beijing) this resulted in harvesting times of over 19 hours.
