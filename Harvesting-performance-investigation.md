@@ -15,5 +15,10 @@ The following figure presents an overview of source code calls sequence during h
 * `HarvestSettingsController` AngularJS controller handles the button-click and issues an HTTP/Rest call with the details of the harvester that was requested to be triggered.
 * The HTTP call is triggering the `org.fao.geonet.services.harvesting.Run` service which prepares a harvesting job via a call to `org.fao.geonet.services.harvesting.Util.Job`. The job contains information regarding the ID of the harvesting task to be executed and sent to `org.fao.geonet.services.harvesting.Util`.
 * `org.fao.geonet.services.harvesting.Util` gets the newly submitted job and proceeds to execute it.
-* Execution of the job triggers the `org.fao.geonet.kernel.harvest.HarvestManagerImpl.run()` method which in turn triggers a pre-registered job in Quartz for the specific harvester type. A job listener 
+* Execution of the job triggers the `org.fao.geonet.kernel.harvest.HarvestManagerImpl.run()` method which in turn triggers a pre-registered job in Quartz for the specific harvester type. A quartz job listener (`HarversterJobListener`), registered during the initialisation of the application, provides contextual information to the job.
+* According to the type of the data source/harvester an appropriate harvesting implementation is triggered, in our case that was `org.fao.geonet.kernel.harvest.harvester.oaipmh.OaiPmhHarvester.doHarvest()`.
+* OAIPMH harvester (`org.fao.geonet.kernel.harvest.harvester.oaipmh.Harvester`) starts by collecting all the identifiers of the remote data source to be collected. This action only gets basic information of each identifier without the actual content (`ListIdentifiers` OAIPMH command, containing the actual identifier, a timestamp, and the dataset in which it belongs).
+* Once all identifiers are collected `align()` method is called.
+* `align()` starts by removing local UUIDs first which match the identifiers about to be harvested. *We understand this is to remove previously harvested, local records no longer existing in the remote datasource*.
+* 
 
