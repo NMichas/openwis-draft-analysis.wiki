@@ -1,0 +1,1 @@
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Connecting-OpenWIS-v4-UI-to-OpenWIS-services/GN_OW-back-end-1.png]]
