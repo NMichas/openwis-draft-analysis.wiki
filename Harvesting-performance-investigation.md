@@ -37,12 +37,27 @@ The sequential indexing of records, as described above, was also apparent in the
 # Profiling
 At this point it was apparent harvesting was not performing well in our setup, so we wanted to see where the hotspots were. We decided to re-execute a few harvesting tasks (having removed/cleaned relevant records from the system) while monitoring the system with a profiling tool ([JProfiler](https://www.ej-technologies.com/products/jprofiler/overview.html) 9.2 was used).
 
-The first, high-level view from the profiler indicates that the vast majority of CPU cycles in spent while executing the Quartz job. That was normal and expected:
+The first, high-level view from the profiler indicates that the vast majority of CPU cycles in spent while executing the Quartz job. That was normal and expected:  
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p1.png]]
 
 We then wanted to examine the distribution of CPU cycles inside the indexing task of the Quartz job:  
-[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p2.png]]
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p2.png]]  
 Once more, the distribution seemed normal with the vast majority (96.7%) of CPU cycles being consumed by data indexing whereas a small (2+%) percentage was utilised for peripheral tasks (mapping UUIDs, groups, etc.).
 
 The next step was to examine closely `org.fao.geonet.kernel.harvest.harvester.oaipmh.Harvester.addMetada()` down to the actual calls of `org.fao.geonet.kernel.search.SearchManager.index()`:  
-[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p3.png]]
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p3.png]]  
+At this point, it became apparent that the major hotspot negatively affecting harvesting speed was the update of the spatial indexes (marker 1). In contrary to our expectations, Lucene and particularly the embedded H2 database were not causing the slightest problem as they were both utilising a total of no more than 1% of CPU cycles during indexing (markers 2 & 3).
+
+To complete the profiling session we wanted to see exactly where those CPU cycles were consuming while updating spatial indexes:  
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p4.png]]  
+This was inline to the code walkthrough before, since deleting and re-indexing share the CPU cycles.
+
+# Conclusions and steps forward
+1. Because of the "all embedded" version of GeoNetwork that has been used in tests we were expecting performance to be affected by H2. That was not the case as H2 performed well during tests.
+2. Although Lucene is used in environments where millions of documents are indexed, it is difficult to scale it in particular when indexing XML-based documents. Lucene, also, performed well during tests with ~115K metadata.
+3. While examining the source code, the sequential looping through records seemed problematic as it did not allow the system to utilise its full processing power. As discovered in the profiling session though, this does not seem to be able to cause a problem as indexing with Lucene works very fast.
+4. Because of the above findings, creating a standalone proof-of-concept to check the performance gains by parallel indexing in Lucene does not seem necessary.
+5. GeoServer was the component that affected the performance of the indexing. There are several future directions here:
+  * Could GeoServe batch update? Could records be added or updated without having to go through a remove/re-add cycle? This would probably require vast changes in GeoNetwork to support parallel indexing.
+  * Are the futures provided by the spatial indexes relevant to OpenWIS? If not, we could simply bypass this step during harvesting (most probably though these features are needed as they pertain to the maps being displayed as well as in the bounding boxes in search).
+  * Instead of using the embedded GeoServer, install a separate GeoServer and configure GeoNetwork to use it. The separate GeoServer could (?) be installed/tuned to provide better performance. During such test, it is also suggested to use an external database too instead of the embedded H2.
