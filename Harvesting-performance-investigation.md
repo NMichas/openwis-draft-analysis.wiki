@@ -20,5 +20,8 @@ The following figure presents an overview of source code calls sequence during h
 * OAIPMH harvester (`org.fao.geonet.kernel.harvest.harvester.oaipmh.Harvester`) starts by collecting all the identifiers of the remote data source to be collected. This action only gets basic information of each identifier without the actual content (`ListIdentifiers` OAIPMH command, containing the actual identifier, a timestamp, and the dataset in which it belongs).
 * Once all identifiers are collected `align()` method is called.
 * `align()` starts by removing local UUIDs first which match the identifiers about to be harvested. *We understand this is to remove previously harvested, local records no longer existing in the remote datasource*.
-* 
+* `align()` then starts a sequential loop through all collected identifiers and for every record it either updates an existing entry or creates a new one using respective methods in `org.fao.geonet.kernel.DataManager`. At the end of this loop a Lucene index update is forced.
+* When adding a new entry, similarly to when updating an existing record, there are two main tasks taking place:
+  * GeoServer's spatial indexing is updated via `org.fao.geonet.kernel.search.spatial.SpatialIndexWriter`. Spatial indexing update takes place by first removing any existing information for that particular identifier and the re-indexing the identifier with the newly provided information.
+  * Lucene index is updated.
 
