@@ -52,6 +52,10 @@ To complete the profiling session we wanted to see exactly where those CPU cycle
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p4.png]]  
 This was inline to the code walkthrough before, since deleting and re-indexing share the CPU cycles.
 
+To verify the findings of the profiling session, we proceeded in disabling spatial indexing in GeoNetwork's source code and re-executed a few harvesting tasks (still on the >115K records system):  
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm2.png]]  
+As expected, harvesting performance significantly increased.
+
 # Conclusions and steps forward
 1. Because of the "all embedded" version of GeoNetwork that has been used in tests we were expecting performance to be affected by H2. That was not the case as H2 performed well during tests.
 2. Although Lucene is used in environments where millions of documents are indexed, it is difficult to scale it in particular when indexing XML-based documents. Lucene, also, performed well during tests with ~115K metadata.
