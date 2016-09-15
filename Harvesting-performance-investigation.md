@@ -3,7 +3,7 @@ While testing the harvesting performance of GeoNetwork v4 (3.1.0-SNAPSHOT 991048
 
 ## Notes   
 1. To reduce preparation time we have used the "all embedded" version of GeoNetwork (e.g. `mvn jetty:run`). This is, obviously, the worst possible setup in terms of performance, however we were not so much interested in absolute times but rather in how such times get affected by the total number of records.
-2. All tests were performed on modern hardware: macOS 10.11.6 (El Capitan), 2.5GHz i7 CPU, 1600MHz DDR3 RAM, SSD. Jetty was started as `MAVEN_OPTS="-Xmx4g -Dh2.maxCompactTime=300000" mvn -o jetty:run`.
+2. All tests were performed on modern hardware: macOS 10.11.6 (El Capitan), 2.5GHz i7 CPU, 1600MHz DDR3 RAM, SSD HD, Oracle JDK 1.8.0_102-b14. Jetty was started with `MAVEN_OPTS="-Xmx4g -Dh2.maxCompactTime=300000" mvn -o jetty:run`.
 3. During our tests we were only interested for OAI-MPH harvesting.
 
 # Code walkthrough
@@ -26,8 +26,23 @@ The following figure presents an overview of source code calls sequence during h
   * Lucene index is updated.
 
 # Benchmarks
-To benchmark harvesting performance a variety of OAIPMH datasources were selected from GISCs all around the world. The goal was to be able to collect a significant amount of data (>100000 records) while measuring the time it takes to collect them. The following figure presents our findings in the order these were collected:
+To benchmark harvesting performance a variety of OAIPMH datasources were selected from GISCs all around the world. The goal was to be able to collect a significant amount of data (>100000 records) while measuring the time it takes to collect them. All harvesting tasks were executed in isolation (i.e. no other harvesting task was running). The following figure presents our findings in the order these were collected:
 
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm1.png]]
 
-As it can be seen clearly, harvesting speed started to deteriorate rather quickly from 4-5 records per second to less than 1 record per second. For large dataset (e.g. Beijing) this resulted in harvesting times of over 19 hours.
+As it can be seen clearly, harvesting speed started to deteriorate rather quickly from 4-5 records per second to less than 1 record per second. For large dataset (e.g. Beijing) this resulted in harvesting times of over 19 hours. It should be noted that due to the underlying Quartz scheduler, multiple jobs can be executed in parallel, however several locks (in the form of Java's [ReentrantLock](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/ReentrantLock.html)) may not allow the host to use its full processing power.
+
+The sequential indexing of records, as described above, was also apparent in the low CPU utilisation during execution of harvesting tasks which never spiked to more than 10-12%.
+
+# Profiling
+At this point it was apparent harvesting was not performing well in our setup, so we wanted to see where the hotspots were. We decided to re-execute a few harvesting tasks (having removed/cleaned relevant records from the system) while monitoring the system with a profiling tool ([JProfiler](https://www.ej-technologies.com/products/jprofiler/overview.html) 9.2 was used).
+
+The first, high-level view from the profiler indicates that the vast majority of CPU cycles in spent while executing the Quartz job. That was normal and expected:
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p1.png]]
+
+We then wanted to examine the distribution of CPU cycles inside the indexing task of the Quartz job:  
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p2.png]]
+Once more, the distribution seemed normal with the vast majority (96.7%) of CPU cycles being consumed by data indexing whereas a small (2+%) percentage was utilised for peripheral tasks (mapping UUIDs, groups, etc.).
+
+The next step was to examine closely `org.fao.geonet.kernel.harvest.harvester.oaipmh.Harvester.addMetada()` down to the actual calls of `org.fao.geonet.kernel.search.SearchManager.index()`:  
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/p3.png]]
