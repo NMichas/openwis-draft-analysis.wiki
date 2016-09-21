@@ -2,9 +2,9 @@
 While testing the harvesting performance of GeoNetwork v4 (3.1.0-SNAPSHOT 991048eb763a39ba3cf4cf4d88d23f19e391ea1b) it was observed that harvesting speed was significantly impacted the more data was accumulated. Since the mechanics of how harvesting takes place in GeoNetwork was largely unknown to our team, we decided to analyse the source code, produce benchmarks and profile the source code. The results of this analysis follows.
 
 ## Notes   
-1. To reduce preparation time we have used the "all embedded" version of GeoNetwork (e.g. `mvn jetty:run`). This is, obviously, the worst possible setup in terms of performance, however we were not so much interested in absolute times but rather in how such times get affected by the total number of records.
-2. All tests were performed on modern hardware: macOS 10.11.6 (El Capitan), 2.5GHz i7 CPU, 1600MHz DDR3 RAM, SSD HD, Oracle JDK 1.8.0_102-b14. Jetty was started with `MAVEN_OPTS="-Xmx4g -Dh2.maxCompactTime=300000" mvn -o jetty:run`.
-3. During our tests we were only interested for OAI-MPH harvesting.
+1. All tests were performed on modern hardware: macOS 10.11.6 (El Capitan), 2.5GHz i7 CPU, 1600MHz DDR3 RAM, SSD HD, Oracle JDK 1.8.0_102-b14. Jetty was started with `MAVEN_OPTS="-Xmx4g -Dh2.maxCompactTime=300000" mvn -o jetty:run`.
+2. During our tests we were only interested for OAI-MPH harvesting.
+3. Most of the test (unless explicitly stated) fetch live data, so network latency and remote server availability/status severely affects harvesting performance. However, the main point of this analysis was not to establish maximums but rather to investigate whether harvesting performance deteriorates the more results we harvest.
 
 # Code walkthrough
 The following figure presents an overview of source code calls sequence during harvesting:
@@ -26,6 +26,7 @@ The following figure presents an overview of source code calls sequence during h
   * Lucene index is updated.
 
 # Benchmarks
+## Embedded Jetty / H2 db / local shapefile
 To benchmark harvesting performance a variety of OAIPMH datasources were selected from GISCs all around the world. The goal was to be able to collect a significant amount of data (>100000 records) while measuring the time it takes to collect them. All harvesting tasks were executed in isolation (i.e. no other harvesting task was running). The following figure presents our findings in the order these were collected:
 
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm1.png]]
@@ -34,7 +35,7 @@ As it can be seen clearly, harvesting speed started to deteriorate rather quickl
 
 The sequential indexing of records, as described above, was also apparent in the low CPU utilisation during execution of harvesting tasks which never spiked to more than 10-12%.
 
-# Profiling
+### Profiling
 At this point it was apparent harvesting was not performing well in our setup, so we wanted to see where the hotspots were. We decided to re-execute a few harvesting tasks (having removed/cleaned relevant records from the system) while monitoring the system with a profiling tool ([JProfiler](https://www.ej-technologies.com/products/jprofiler/overview.html) 9.2 was used).
 
 The first, high-level view from the profiler indicates that the vast majority of CPU cycles in spent while executing the Quartz job. That was normal and expected:  
