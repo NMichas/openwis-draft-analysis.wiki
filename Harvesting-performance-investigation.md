@@ -3,7 +3,7 @@ While testing the harvesting performance of GeoNetwork v4 (3.1.0-SNAPSHOT 991048
 
 ## Notes   
 1. All tests were performed on modern hardware: macOS 10.11.6 (El Capitan), 2.5GHz i7 CPU, 1600MHz DDR3 RAM, SSD HD, Oracle JDK 1.8.0_102-b14. Jetty was started with `MAVEN_OPTS="-Xmx4g -Dh2.maxCompactTime=300000" mvn -o jetty:run`.
-2. During our tests we were only interested for OAI-MPH harvesting.
+2. During our tests we were only interested in OAI-MPH harvesting.
 3. Most of the test (unless explicitly stated) fetch live data, so network latency and remote server availability/status severely affects harvesting performance. However, the main point of this analysis was not to establish maximums but rather to investigate whether harvesting performance deteriorates the more results we harvest.
 
 # Code walkthrough
