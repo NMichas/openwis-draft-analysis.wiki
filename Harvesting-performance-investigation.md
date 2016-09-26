@@ -26,7 +26,7 @@ The following figure presents an overview of source code calls sequence during h
   * Lucene index is updated.
 
 # Benchmarks
-## Embedded Jetty / H2 db / local shapefile
+## Embedded Jetty / H2 db / local shapefile / Live HTTP fetching
 To benchmark harvesting performance a variety of OAIPMH datasources were selected from GISCs all around the world. The goal was to be able to collect a significant amount of data (>100000 records) while measuring the time it takes to collect them. All harvesting tasks were executed in isolation (i.e. no other harvesting task was running). The following figure presents our findings in the order these were collected:
 
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm1.png]]
@@ -54,6 +54,8 @@ This was inline to the code walkthrough before, since deleting and re-indexing s
 To verify the findings of the profiling session, we proceeded in disabling spatial indexing in GeoNetwork's source code and re-executed a few harvesting tasks (still on the >115K records system):  
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm2.png]]  
 As expected, harvesting performance significantly increased.
+
+## Embedded Jetty / PostGIS db / local shapefile
 
 # Conclusions and steps forward
 1. Because of the "all embedded" version of GeoNetwork that has been used in tests we were expecting performance to be affected by H2. That was not the case as H2 performed well during tests.
