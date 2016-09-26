@@ -31,9 +31,7 @@ To benchmark harvesting performance a variety of OAIPMH datasources were selecte
 
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm1.png]]
 
-As it can be seen clearly, harvesting speed started to deteriorate rather quickly from 4-5 records per second to less than 1 record per second. For large dataset (e.g. Beijing) this resulted in harvesting times of over 19 hours. It should be noted that due to the underlying Quartz scheduler, multiple jobs can be executed in parallel, however several locks (in the form of Java's [ReentrantLock](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/ReentrantLock.html)) may not allow the host to use its full processing power.
-
-The sequential indexing of records, as described above, was also apparent in the low CPU utilisation during execution of harvesting tasks which never spiked to more than 10-12%.
+As it can be seen clearly, harvesting speed started to deteriorate rather quickly from 4-5 records per second to less than 1 record per second. For large dataset (e.g. Beijing) this resulted in harvesting times of over 19 hours. It should be noted that due to the underlying Quartz scheduler, multiple jobs can be executed in parallel, however each harvesting task is internally executed sequentially (e.g. each record is fetched and indexed one after the other). The sequential indexing of records was also apparent in the low CPU utilisation during execution of harvesting tasks which never spiked to more than 10-12%.
 
 ### Profiling
 At this point it was apparent harvesting was not performing well in our setup, so we wanted to see where the hotspots were. We decided to re-execute a few harvesting tasks (having removed/cleaned relevant records from the system) while monitoring the system with a profiling tool ([JProfiler](https://www.ej-technologies.com/products/jprofiler/overview.html) 9.2 was used).
