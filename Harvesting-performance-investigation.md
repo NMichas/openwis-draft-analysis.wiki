@@ -26,7 +26,7 @@ The following figure presents an overview of source code calls sequence during h
   * Lucene index is updated.
 
 # Benchmarks
-## Embedded Jetty / H2 db / local shapefile / Live HTTP fetching
+## Embedded Jetty / H2 db / local shapefile / Live HTTP harvesting
 To benchmark harvesting performance a variety of OAIPMH datasources were selected from GISCs all around the world. The goal was to be able to collect a significant amount of data (>100000 records) while measuring the time it takes to collect them. All harvesting tasks were executed in isolation (i.e. no other harvesting task was running). The following figure presents our findings in the order these were collected:
 
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm1.png]]
@@ -55,14 +55,69 @@ To verify the findings of the profiling session, we proceeded in disabling spati
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm2.png]]  
 As expected, harvesting performance significantly increased.
 
-## Embedded Jetty / PostGIS db / local shapefile
+## Embedded Jetty / PostGIS db / Live HTTP harvesting
+Since the disk-based shapefile was causing a considerable delay during indexing, we decided to setup the system with a PostGIS database. Here are the steps to replicate this setup:
 
-# Conclusions and steps forward
-1. Because of the "all embedded" version of GeoNetwork that has been used in tests we were expecting performance to be affected by H2. That was not the case as H2 performed well during tests.
-2. Although Lucene is used in environments where millions of documents are indexed, it is difficult to scale it in particular when indexing XML-based documents. Lucene, also, performed well during tests with ~115K metadata.
-3. While examining the source code, the sequential looping through records seemed problematic as it did not allow the system to utilise its full processing power. As discovered in the profiling session though, this does not seem to be able to cause a problem as indexing with Lucene works very fast.
-4. Because of the above findings, creating a standalone proof-of-concept to check the performance gains by parallel indexing in Lucene does not seem necessary.
-5. GeoServer was the component that affected the performance of the indexing. There are several future directions here:
-  * Could GeoServe batch update? Could records be added or updated without having to go through a remove/re-add cycle? This would probably require vast changes in GeoNetwork to support parallel indexing.
-  * Are the futures provided by the spatial indexes relevant to OpenWIS? If not, we could simply bypass this step during harvesting (most probably though these features are needed as they pertain to the maps being displayed as well as in the bounding boxes in search).
-  * Instead of using the embedded GeoServer, install a separate GeoServer and configure GeoNetwork to use it. The separate GeoServer could (?) be installed/tuned to provide better performance. During such test, it is also suggested to use an external database too instead of the embedded H2.
+Create the database:
+```
+psql -c "CREATE USER admin WITH PASSWORD 'gnos';"
+psql -c "CREATE DATABASE geonetwork WITH OWNER = admin ENCODING 'UTF8';"
+psql -d geonetwork -c "CREATE EXTENSION postgis;"
+```
+
+Change `core-geonetwork/web/src/main/webapp/WEB-INF/config-node/srv.xml`:
+```
+Comment out: <import resource="../config-db/h2.xml"/>
+Uncomment: <import resource="../config-db/postgres.xml"/>
+```
+
+Change `core-geonetwork/web/src/main/webapp/WEB-INF/config-db/jdbc.properties` (this is fixed in latest 3.0.5-SNAPSHOT):
+```
+jdbc.port=5432
+```
+
+Change `core-geonetwork/web/src/main/webapp/WEB-INF/config-db/postgres.xml`:
+```
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       default-lazy-init="true"
+       xmlns="http://www.springframework.org/schema/beans"
+       xsi:schemaLocation="
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+  <import resource="defaultJdbcDataSource.xml"/>
+  <import resource="postgis-alternate-datasource.xml" /> 
+
+  <bean id="jpaVendorAdapterDatabaseParam" class="java.lang.String">
+    <constructor-arg value="POSTGRESQL"/>
+  </bean>
+
+  <bean id="jdbcDriverClassName" class="java.lang.String">
+    <constructor-arg value="org.postgis.DriverWrapper"/>
+  </bean>
+
+  <bean id="jdbcURL" class="java.lang.String">
+    <constructor-arg value="jdbc:postgresql_postGIS://${jdbc.host}:${jdbc.port}/${jdbc.database}"/>
+  </bean>
+</beans>
+```
+
+With the above setup in place we re-executed some of the harvesting tasks:
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm3.png]]  
+
+As it can be seen performance was slightly better but still nothing considerably better. Since maintenance of the disk-based shapefile was not an issue anymore, we focused our search in the actual HTTP fetching of data. It seems that fast remote servers serve replies in the range of 150-200msec whereas slower ones tend to need 1sec to reply. Taking into account the sequential nature of harvesting it becomes apparent that this causes severe delays when harvesting large data sources. For example, to harvest a remote source with 30K records at an average rate of 800msec per HTTP request takes close to 7 hours irrespectively of how *well* the system is configured.
+
+## Embedded Jetty / PostGIS db / Filesystem-based harvesting
+For our next round of testing we wanted to eliminate the delay introduced by live fetching of data, so we installed [jOAI](http://www.dlese.org/oai/) and manually fetched all data:
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/jOAI_Harvester_Setup_and_Status.png]]  
+
+With the above setup we fetched locally on disk approximate 140K records as XML files and setup individual GeoNetwork directory-based harvesters for each source:
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm4.png]]  
+
+The results this time were very satisfying reaching speeds of 40 records/sec. This benchmark made obvious that eliminating network latency GeoNetwork can index data very quickly when this is fetched from disk:
+[[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm5.png]]  
+
+
+# Conclusions
+1. Not Lucene nor the embedded H2 database seem to cause a performance issue with the ~100K records set we have used during the test. The system was performing adequately in all relevant tests (browse, search, etc).
+2. Harvesting performance is heavily affected by the underlying database. This is due to the fact that all other than PostGIS databases do not support spatial indexing, so disk-based shapefiles should be kept up to date. This causes a lot of delay, especially when the number of records go beyond a few thousands.
+3. Although harvesting jobs can be executed in parallel, each individual harvesting job is fetching and indexing records in a sequential manner. When this is combined with live fetching of data from remote data sources introduces some very long-running harvesting jobs.
+4. File-based harvesting is pretty fast reaching rates of 40 records/sec.
