@@ -114,7 +114,7 @@ With the above setup we fetched locally on disk approximate 140K records as XML 
 
 The results this time were very satisfying reaching speeds of 40 records/sec. This benchmark made obvious that eliminating network latency GeoNetwork can index data very quickly when this is fetched from disk:
 [[https://github.com/nmichas/openwis-draft-analysis/blob/master/img/Harvesting-performance-investigation/bm5.png]]  
-
+*The spikes on the filesystem indexing seem to be caused by PostGIS optimising indexing of previously imported records.*
 
 # Conclusions
 1. Not Lucene nor the embedded H2 database seem to cause a performance issue with the ~100K records set we have used during the test. The system was performing adequately in all relevant tests (browse, search, etc).
