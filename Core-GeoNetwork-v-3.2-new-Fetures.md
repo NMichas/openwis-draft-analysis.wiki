@@ -1,14 +1,15 @@
-
-
- GeoNetwork 3.2.0 released
+New GeoNetwork  version released
+=========================
 
 Version 3.2.0
-New requirements
-This release requires the use of Java 8, and is compatible with both Oracle JDK and Open JDK.
 
-New features
 
-1) WFS feature indexing (see WFS GetFeature Harvesting)
+> This release requires the use of Java 8
+
+
+###New features
+
+###1. WFS feature indexing (see WFS GetFeature Harvesting)
 
 Index the data to improve search and data visualization.
 All datasets described in metadata records and accessible through a download services (ie WFS) can be analyzed to improve search and data visualisation.
@@ -21,7 +22,7 @@ Monitoring interface to trigger analysis
 
 
 
-2) A new REST API (beta) is available.
+###2. A new REST API (beta) is available.
 The documentation is available http://localhost:8080/geonetwork/doc/api
 
 
