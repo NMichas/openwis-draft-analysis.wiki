@@ -40,16 +40,19 @@ Enhance the mapviewer to easily browse datasets
 Monitoring interface to trigger analysis
 
 
+
 ![my geonetwork catalogue - my organization](https://cloud.githubusercontent.com/assets/20535822/19185288/a0c3eaee-8c89-11e6-809f-4dc2a0cf2999.png)
 
+[Unstable java.lang.Exception: Failed to request Solr at URL http://localhost:8984/solr/catalog_srv/select?rows=1&q=id:%22http:%2F%2Fdata.fao.org%2Fmaps%2Fwfs%23GEONETWORK%5C:basins_296%22&wt=json.]
 
 
-###2. A new REST API (beta) is available.
+###2. REST API (beta)
 The documentation is available 
+![restapi](https://cloud.githubusercontent.com/assets/20535822/19191737/5b4f8568-8cac-11e6-92f1-d2c3edf45ac6.png)
+
+
 [RESt api ](http://localhost:8080/geonetwork/doc/api)
-*requires application 
-
-
+*requires system up and running
 
 
 
@@ -76,9 +79,6 @@ Delete an uploaded image
 ![edit_record](https://cloud.githubusercontent.com/assets/20535822/19185286/a097f93e-8c89-11e6-857b-5308c638d7f9.png)
 
 
-
-
-
 ###5. Editor / Filter contact directory with facets
 
 ![point of contact settings](https://cloud.githubusercontent.com/assets/20535822/19184853/b90126fa-8c87-11e6-8804-773b4d512cc1.png)
@@ -100,8 +100,6 @@ Delete an uploaded image
 
 ![organisation of contacts](https://cloud.githubusercontent.com/assets/20535822/19185291/a0c84030-8c89-11e6-8786-acfbb16a1c3e.png)
 
-![share perimissions of organd contacts](https://cloud.githubusercontent.com/assets/20535822/19185295/a0e059a4-8c89-11e6-868f-6d8d455d5462.png)
-
 
 
 ###8. Metadata import improved (import by URL, import multiple files at once, better error reports)
@@ -113,6 +111,7 @@ Delete an uploaded image
 
 ###9. GeoServer updated to version 2.9.0
 
+
 ###10. Added schema.org tags for better indexing by search engine
 
 
@@ -123,4 +122,3 @@ Z39.50 server removed (SRU support still available)
 
 and more ... 
 see 3.2.0 issues and pull requests for full details.
-
