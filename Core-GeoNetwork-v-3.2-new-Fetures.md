@@ -17,12 +17,14 @@ Version 3.2.0
 || [8. Metadata import](#8-metadata-import-improved-import-by-url-import-multiple-files-at-once-better-error-reports)
 || [9. GeoServer version 2.9.0](#9-geoserver-updated-to-version-290)
 || [10. Added schema.org tags](#10-added-schemaorg-tags-for-better-indexing-by-search-engine)
-|| [Removed features](#removed-features)
+[Removed features](#removed-features)|| 
+___
 
 
 
 > This release requires the use of Java 8
 
+___
 
 ###New features
 
@@ -43,8 +45,9 @@ Monitoring interface to trigger analysis
 
 
 ###2. A new REST API (beta) is available.
-The documentation is available http://localhost:8080/geonetwork/doc/api
-
+The documentation is available 
+[RESt api ](http://localhost:8080/geonetwork/doc/api)
+*requires application 
 
 
 
@@ -115,6 +118,9 @@ Delete an uploaded image
 
 ###Removed features:
 ExtJS user interface removed
+
 Z39.50 server removed (SRU support still available)
-and more ... see 3.2.0 issues and pull requests for full details.
+
+and more ... 
+see 3.2.0 issues and pull requests for full details.
 
