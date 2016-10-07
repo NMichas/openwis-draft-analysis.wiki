@@ -21,46 +21,19 @@ Enhance the mapviewer to easily browse datasets
 Monitoring interface to trigger analysis
 
 
+![my geonetwork catalogue - my organization](https://cloud.githubusercontent.com/assets/20535822/19185288/a0c3eaee-8c89-11e6-809f-4dc2a0cf2999.png)
+
+
 
 ###2. A new REST API (beta) is available.
 The documentation is available http://localhost:8080/geonetwork/doc/api
 
 
 
-3) User feedback form
 
 
 
-
- GeoNetwork 3.2.0 released
-
-Version 3.2.0
-New requirements
-This release requires the use of Java 8, and is compatible with both Oracle JDK and Open JDK.
-
-New features
-
-1) WFS feature indexing (see WFS GetFeature Harvesting)
-
-Index the data to improve search and data visualization.
-All datasets described in metadata records and accessible through a download services (ie WFS) can be analyzed to improve search and data visualisation.
-
-This proposal add:
-
-Workers to analyze WFS datasets
-Enhance the mapviewer to easily browse datasets
-Monitoring interface to trigger analysis
-
-
-
-![my geonetwork catalogue - my organization](https://cloud.githubusercontent.com/assets/20535822/19185288/a0c3eaee-8c89-11e6-809f-4dc2a0cf2999.png)
-
-2) A new REST API (beta) is available.
-The documentation is available http://localhost:8080/geonetwork/doc/api
-
-
-
-3) User feedback form
+###3. User feedback form
 
 ![geonetwork catalogue - userfeedback](https://cloud.githubusercontent.com/assets/20535822/19185287/a0b18002-8c89-11e6-888c-ca0afc062dec.png)
 
@@ -69,7 +42,7 @@ The documentation is available http://localhost:8080/geonetwork/doc/api
 ![userfeedback](https://cloud.githubusercontent.com/assets/20535822/19185366/f967e646-8c89-11e6-83ef-d66aa9d4ef21.png)
 
 
-4)Editor / Associated resources can be updated without the advanced view
+###4. Editor / Associated resources can be updated without the advanced view
 
 Better handle actions made in the main form with the associated resources.
 
@@ -84,18 +57,18 @@ Delete an uploaded image
 
 
 
-5) Editor / Filter contact directory with facets
+###5. Editor / Filter contact directory with facets
 
 ![point of contact settings](https://cloud.githubusercontent.com/assets/20535822/19184853/b90126fa-8c87-11e6-8804-773b4d512cc1.png)
 
 
 
-6) Editor / XML view provides code editing with syntax highlighting and more, ...
+###6. Editor / XML view provides code editing with syntax highlighting and more, ...
 
 ![highligtedxmlcode](https://cloud.githubusercontent.com/assets/20535822/19185290/a0c76156-8c89-11e6-8c6e-b8676e40cce4.png)
 
 
-7)Directories can be populated from catalog content
+###7. Directories can be populated from catalog content
 
 
 ![managedirectoryoption](https://cloud.githubusercontent.com/assets/20535822/19185293/a0cb3ba0-8c89-11e6-8483-9cb2ac5b860d.png)
@@ -107,8 +80,7 @@ Delete an uploaded image
 
 
 
-
-8)Metadata import improved (import by URL, import multiple files at once, better error reports)
+###8. Metadata import improved (import by URL, import multiple files at once, better error reports)
 
 
 ![online resource link](https://cloud.githubusercontent.com/assets/20535822/19184843/a7fe67be-8c87-11e6-9f46-f3c715fc5111.png)
@@ -116,9 +88,9 @@ Delete an uploaded image
 ![upload file from url](https://cloud.githubusercontent.com/assets/20535822/19185294/a0def366-8c89-11e6-9870-46d92ece6b65.png)
 
 
-9)GeoServer updated to version 2.9.0
+###9. GeoServer updated to version 2.9.0
 
-10) Added schema.org tags for better indexing by search engine
+###10. Added schema.org tags for better indexing by search engine
 
 ******Removed features:
 ExtJS user interface removed
