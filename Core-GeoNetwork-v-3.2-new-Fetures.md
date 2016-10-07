@@ -2,6 +2,23 @@ New GeoNetwork  version released
 =========================
 
 Version 3.2.0
+### Table of Contents  
+
+ Chapter | node
+-------- | ---
+ [New features](#new-fetures) |
+||[1. WFS feature indexing](#1-wfs-feature-indexing-see-wfs-getfeature-harvesting)
+||[2. A new REST API](#2-a-new-rest-api-beta-is-available)
+|| [3. User feedback form](#3-user-feedback-form)
+||[4. Editor / Associated resources](#4-editor--associated-resources-can-be-updated-without-the-advanced-view)
+||[5.Editor / Filter contact directory ](#5-editor--filter-contact-directory-with-facets)
+|| [6. Editor / XML](#6-editor--xml-view-provides-code-editing-with-syntax-highlighting-and-more-)
+||[7. Directories](#7-directories-can-be-populated-from-catalog-content)
+|| [8. Metadata import](#8-metadata-import-improved-import-by-url-import-multiple-files-at-once-better-error-reports)
+|| [9. GeoServer version 2.9.0](#9-geoserver-updated-to-version-290)
+|| [10. Added schema.org tags](#10-added-schemaorg-tags-for-better-indexing-by-search-engine)
+|| [Removed features](#removed-features)
+
 
 
 > This release requires the use of Java 8
@@ -44,6 +61,7 @@ The documentation is available http://localhost:8080/geonetwork/doc/api
 
 ###4. Editor / Associated resources can be updated without the advanced view
 
+
 Better handle actions made in the main form with the associated resources.
 
 Online source
@@ -57,15 +75,18 @@ Delete an uploaded image
 
 
 
+
 ###5. Editor / Filter contact directory with facets
 
 ![point of contact settings](https://cloud.githubusercontent.com/assets/20535822/19184853/b90126fa-8c87-11e6-8804-773b4d512cc1.png)
 
 
 
+
 ###6. Editor / XML view provides code editing with syntax highlighting and more, ...
 
 ![highligtedxmlcode](https://cloud.githubusercontent.com/assets/20535822/19185290/a0c76156-8c89-11e6-8c6e-b8676e40cce4.png)
+
 
 
 ###7. Directories can be populated from catalog content
@@ -87,12 +108,12 @@ Delete an uploaded image
 
 ![upload file from url](https://cloud.githubusercontent.com/assets/20535822/19185294/a0def366-8c89-11e6-9870-46d92ece6b65.png)
 
-
 ###9. GeoServer updated to version 2.9.0
 
 ###10. Added schema.org tags for better indexing by search engine
 
-******Removed features:
+
+###Removed features:
 ExtJS user interface removed
 Z39.50 server removed (SRU support still available)
 and more ... see 3.2.0 issues and pull requests for full details.
