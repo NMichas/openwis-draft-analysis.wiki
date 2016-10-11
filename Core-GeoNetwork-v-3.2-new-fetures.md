@@ -79,9 +79,7 @@ Delete an uploaded image
 
 ###5. Editor / Filter contact directory with facets
 
-![point of contact settings](https://cloud.githubusercontent.com/assets/20535822/19184853/b90126fa-8c87-11e6-8804-773b4d512cc1.png)
-
-
+![pointofcontactfacet](https://cloud.githubusercontent.com/assets/20535822/19265827/9b2ee0b0-8faf-11e6-871f-4204dc32d927.png)
 
 
 ###6. Editor / XML view provides code editing with syntax highlighting and more, ...
