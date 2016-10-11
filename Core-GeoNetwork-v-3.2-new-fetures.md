@@ -121,4 +121,6 @@ ExtJS user interface removed
 Z39.50 server removed (SRU support still available)
 
 and more ... 
-see 3.2.0 issues and pull requests for full details.
+see 3.2.0 
+(issues)[] and
+(pull requests)[] for full details.
