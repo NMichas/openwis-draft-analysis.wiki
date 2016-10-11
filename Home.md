@@ -2,5 +2,5 @@
 2. [OpenWIS v4 - UI changes](openWIS-v4-UI-changes)
 3. [Enhancing GeoNetwork UI](Enhancing-GeoNetwork-UI)
 4. [Connecting OpenWIS v4 UI to OpenWIS services](Connecting-OpenWIS-v4-UI-to-OpenWIS-services)
-2. [Core GeoNetwork v 3.2 new Fetures](Core-GeoNetwork-v-3.2-new-Fetures)
-
+5. [Core GeoNetwork v 3.2 new Fetures](Core-GeoNetwork-v-3.2-new-Fetures)
+6. [Asynchronous, multi-threaded harvesting and indexing PoC](https://github.com/NMichas/OpenWIS-PoC)
