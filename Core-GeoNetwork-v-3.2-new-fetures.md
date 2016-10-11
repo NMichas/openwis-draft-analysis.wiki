@@ -17,27 +17,25 @@ GeoNetwork version 3.2.0 released
 || [8. Metadata import](#8-metadata-import-improved-import-by-url-import-multiple-files-at-once-better-error-reports)
 || [9. GeoServer version 2.9.0](#9-geoserver-updated-to-version-290)
 || [10. Added schema.org tags](#10-added-schemaorg-tags-for-better-indexing-by-search-engine)
+|| [11. Angular upgrade ](#11-angular-upgrade-version)
 [Removed features](#removed-features)|| 
 ___
-
 
 
 > This release requires the use of Java 8
 
 ___
-Version 3.2.0
+<h2>Version 3.2.0 </h2>
 ###New features
 
-###1. WFS feature indexing (see WFS GetFeature Harvesting)
+###1. WFS indexing feature (see WFS [GetFeature Harvesting](http://geonetwork-opensource.org/manuals/trunk/eng/users/user-guide/harvesting/harvesting-wfs-features.html#getfeature-harvester))
 
 Index the data to improve search and data visualization.
 All datasets described in metadata records and accessible through a download services (ie WFS) can be analyzed to improve search and data visualisation.
 
-This proposal add:
+This feature states:
 
-Workers to analyze WFS datasets
-Enhance the mapviewer to easily browse datasets
-Monitoring interface to trigger analysis
+Metadata can be present in the tables of a relational databases, which are commonly used by many organisations. Putting an OGC Web Feature Service (WFS) over a relational database will allow metadata to be extracted via standard query mechanisms. This harvesting type allows the user to specify a GetFeature query and map information from the features to fragments of metadata that can be linked or copied into a template to create metadata records.
 
 
 
@@ -95,10 +93,6 @@ Delete an uploaded image
 ###7. Directories can be populated from catalog content
 
 
-![managedirectoryoption](https://cloud.githubusercontent.com/assets/20535822/19185293/a0cb3ba0-8c89-11e6-8483-9cb2ac5b860d.png)
-
-
-![organisation of contacts](https://cloud.githubusercontent.com/assets/20535822/19185291/a0c84030-8c89-11e6-8786-acfbb16a1c3e.png)
 
 
 
@@ -111,7 +105,7 @@ Delete an uploaded image
 
 ###9. GeoServer updated to version 2.9.0
 
-  Release Notes - GeoServer - Version 2.9.0
+  Release Notes - GeoServer - [Version 2.9.0](http://geoserver.org/release/2.9.0/)
 <h3>        Bug fixes :
 </h3>
 <ul>
