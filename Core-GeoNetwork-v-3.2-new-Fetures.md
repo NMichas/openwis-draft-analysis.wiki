@@ -1,4 +1,4 @@
-New GeoNetwork  version released
+GeoNetwork version 3.2.0 released
 =========================
 
 Version 3.2.0
