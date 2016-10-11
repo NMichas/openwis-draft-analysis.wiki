@@ -1,7 +1,7 @@
 GeoNetwork version 3.2.0 released
 =========================
 
-Version 3.2.0
+
 ### Table of Contents  
 
  Chapter | node
@@ -25,7 +25,7 @@ ___
 > This release requires the use of Java 8
 
 ___
-
+Version 3.2.0
 ###New features
 
 ###1. WFS feature indexing (see WFS GetFeature Harvesting)
@@ -111,16 +111,47 @@ Delete an uploaded image
 
 ###9. GeoServer updated to version 2.9.0
 
+  Release Notes - GeoServer - Version 2.9.0
+<h3>        Bug fixes :
+</h3>
+<ul>
+<li>[<a href='https://osgeo-org.atlassian.net/browse/GEOS-6146'>GEOS-6146</a>] -         Cleanup release data directory configuration
+</li>
+<li>[<a href='https://osgeo-org.atlassian.net/browse/GEOS-7500'>GEOS-7500</a>] -         ImageMosaic creation/update very slow when database has many tables
+</li>
+<li>[<a href='https://osgeo-org.atlassian.net/browse/GEOS-7513'>GEOS-7513</a>] -         Demo Request page testing
+</li>
+<li>[<a href='https://osgeo-org.atlassian.net/browse/GEOS-7539'>GEOS-7539</a>] -         geoserver 2.9RC1 does not start with imagemap extension installed
+</li>
+<li>[<a href='https://osgeo-org.atlassian.net/browse/GEOS-7544'>GEOS-7544</a>] -         Importer FileData use of Resource (rather than File)
+</li>
+<li>[<a href='https://osgeo-org.atlassian.net/browse/GEOS-7549'>GEOS-7549</a>] -         XSS: Reflected Cross Site Script Vulnerability
+</li>
+<li>[<a href='https://osgeo-org.atlassian.net/browse/GEOS-7554'>GEOS-7554</a>] -         GeoServer 2.9 may not start if native JAI is installed in the JDK/JRE
+</li>
+</ul>
+<h3>        Improvement :
+</h3>
+<ul>
+<li>[<a href='https://osgeo-org.atlassian.net/browse/GEOS-4585'>GEOS-4585</a>] -         REST API for Module Status (alternative to more parsable status page)
+</li>
+<li>[<a href='https://osgeo-org.atlassian.net/browse/GEOS-7234'>GEOS-7234</a>] -         Update documentation about Java versions
+</li>
+</ul>
+
 
 ###10. Added schema.org tags for better indexing by search engine
 
+
+###11. Angular upgrade version
+Angular version upgrated from 1.3.4 to 1.5.2 <br/>See more [here](https://docs.angularjs.org/guide/migration)
 
 ###Removed features:
 ExtJS user interface removed
 
 Z39.50 server removed (SRU support still available)
 
-and more ... 
+and more 
 see 3.2.0 
-(issues)[] and
-(pull requests)[] for full details.
+[issues](https://github.com/geonetwork/core-geonetwork/issues?q=is%3Aissue+milestone%3A3.2.0+is%3Aclosed) and
+[pull requests](https://github.com/geonetwork/core-geonetwork/pulls?q=milestone%3A3.2.0+is%3Aclosed+is%3Apr) for full details.
