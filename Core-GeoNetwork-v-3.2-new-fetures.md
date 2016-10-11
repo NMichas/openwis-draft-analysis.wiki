@@ -82,7 +82,7 @@ Delete an uploaded image
 ![pointofcontactfacet](https://cloud.githubusercontent.com/assets/20535822/19265827/9b2ee0b0-8faf-11e6-871f-4204dc32d927.png)
 
 
-###6. Editor / XML view provides code editing with syntax highlighting and more, ...
+###6. Editor / XML view provides code editing with syntax highlighting
 
 ![highligtedxmlcode](https://cloud.githubusercontent.com/assets/20535822/19185290/a0c76156-8c89-11e6-8c6e-b8676e40cce4.png)
 
